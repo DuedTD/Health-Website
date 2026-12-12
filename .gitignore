@@ -1,1 +1,3 @@
 draft.html
+__pycache__/
+*.pyc
