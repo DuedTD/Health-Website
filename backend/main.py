@@ -176,3 +176,4 @@ def remove_schedule_item(item_id: int):
     if not delete_schedule_item(item_id):
         raise HTTPException(status_code=404, detail="Không tìm thấy mục này.")
     return {"message": "Đã xóa mục."}
+

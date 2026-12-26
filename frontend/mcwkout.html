@@ -48,5 +48,12 @@
         </div>
     </div>
     <script src="scripts/mcwkout.js"></script>
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentChatId = urlParams.get("chatId");
+
+    if (currentChatId) {
+    console.log("Opening Conversation having a ID is:", currentChatId);
+    }
 </body>
 </html>
