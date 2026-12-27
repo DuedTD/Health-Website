@@ -137,28 +137,28 @@ async function checkLoginStatus() {
         mainhud.innerHTML = `
             <div style="text-align: center; padding: 25px 20px; color: white;">
                 <p class="t1">User Profile</p>
-                <p class="t2">${user.email} • Tham gia: ${user.created_at.split(" ")[0]}</p>
+                <p class="t2">${user.email} • <span style="white-space: nowrap;">Tham gia: ${user.created_at.split(" ")[0]}</span></p>
 
                 <div style="background: rgba(0,0,0,0.25); padding: 18px; border-radius: 10px; text-align: left; margin: 18px 0; display: grid; gap: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <label>Chiều cao (cm):</label>
-                        <input id="pfHeight" type="number" step="0.1" value="${user.height ?? ""}" placeholder="VD: 175" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none;">
+                        <input id="pfHeight" type="number" step="0.1" value="${user.height ?? ""}" placeholder="VD: 175" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none; color: #111; background-color: #fff;">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <label>Cân nặng (kg):</label>
-                        <input id="pfWeight" type="number" step="0.1" value="${user.weight ?? ""}" placeholder="VD: 68" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none;">
+                        <input id="pfWeight" type="number" step="0.1" value="${user.weight ?? ""}" placeholder="VD: 68" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none; color: #111; background-color: #fff;">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <label>Tuổi:</label>
-                        <input id="pfAge" type="number" value="${user.age ?? ""}" placeholder="VD: 19" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none;">
+                        <input id="pfAge" type="number" value="${user.age ?? ""}" placeholder="VD: 19" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none; color: #111; background-color: #fff;">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <label>Mục tiêu:</label>
-                        <select id="pfGoal" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none;">
-                            <option value="" ${!user.goal ? "selected" : ""}>-- Chọn mục tiêu --</option>
-                            <option value="Tăng cơ" ${user.goal === "Tăng cơ" ? "selected" : ""}>Tăng cơ</option>
-                            <option value="Giảm mỡ" ${user.goal === "Giảm mỡ" ? "selected" : ""}>Giảm mỡ</option>
-                            <option value="Duy trì sức khỏe" ${user.goal === "Duy trì sức khỏe" ? "selected" : ""}>Duy trì sức khỏe</option>
+                        <select id="pfGoal" style="width: 55%; padding: 6px 10px; border-radius: 6px; border: none; color: #111; background-color: #fff;">
+                            <option value="" style="color: #111; background-color: #fff;" ${!user.goal ? "selected" : ""}>-- Chọn mục tiêu --</option>
+                            <option value="Tăng cơ" style="color: #111; background-color: #fff;" ${user.goal === "Tăng cơ" ? "selected" : ""}>Tăng cơ</option>
+                            <option value="Giảm mỡ" style="color: #111; background-color: #fff;" ${user.goal === "Giảm mỡ" ? "selected" : ""}>Giảm mỡ</option>
+                            <option value="Duy trì sức khỏe" style="color: #111; background-color: #fff;" ${user.goal === "Duy trì sức khỏe" ? "selected" : ""}>Duy trì sức khỏe</option>
                         </select>
                     </div>
                     <div style="margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); text-align: center;">
@@ -167,8 +167,8 @@ async function checkLoginStatus() {
                 </div>
 
                 <div style="display: flex; gap: 12px; justify-content: center;">
-                    <button class="btn" id="saveProfileBtn" style="background-color: #2e7d32;">Save Profile</button>
-                    <button class="btn" id="logoutBtn" style="background-color: #d9534f;">Log Out</button>
+                    <button class="btn" id="saveProfileBtn" style="background-color: #2e7d32; color: #fff; padding: 10px 22px;">Save Profile</button>
+                    <button class="btn" id="logoutBtn" style="background-color: #d9534f; color: #fff; padding: 10px 22px;">Log Out</button>
                 </div>
             </div>
         `;

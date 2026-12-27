@@ -166,3 +166,8 @@
     background:rgb(79, 126, 79);
     color:rgb(162, 255, 162);
 }
+
+#pfHeight, #pfWeight, #pfAge, #pfGoal, #pfGoal option {
+    color: #111111;
+    background-color: #ffffff;
+}
