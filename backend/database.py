@@ -186,3 +186,33 @@ def delete_schedule_item(item_id: int):
     deleted = cursor.rowcount > 0
     conn.close()
     return deleted
+
+def save_chat(user_id: int, message: str, reply: str):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO chat_history (user_id, message, reply) VALUES (?, ?, ?)",
+        (user_id, message, reply)
+    )
+    conn.commit()
+    conn.close()
+
+def get_chats(user_id: int):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, message, reply, created_at FROM chat_history WHERE user_id = ? ORDER BY id DESC",
+        (user_id,)
+    )
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+def delete_chat(chat_id: int):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM chat_history WHERE id = ?", (chat_id,))
+    conn.commit()
+    deleted = cursor.rowcount > 0
+    conn.close()
+    return deleted

@@ -5,6 +5,10 @@ from typing import Any, Optional
 
 from database import init_db, create_user, authenticate_user, get_user_by_id, update_user_health
 from database import init_db, create_user, authenticate_user, get_user_by_id
+from database import (
+    get_schedule_items, add_schedule_item, toggle_schedule_item, delete_schedule_item,
+    save_chat, get_chats, delete_chat
+)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -46,6 +50,7 @@ DEFAULT_PROFILE = json.loads(DEFAULT_PROFILE_PATH.read_text(encoding="utf-8"))
 # 2. Khuôn mẫu dữ liệu gửi lên từ Front-end
 class ChatRequest(BaseModel):
     message: str
+    user_id: Optional[int] = None
     profile: Optional[dict[str, Any]] = None
     history: list[dict[str, str]] = []
 
@@ -74,7 +79,14 @@ def home():
 def chat(req: ChatRequest):
     try:
         profile = req.profile or DEFAULT_PROFILE
-        return fitness_ai(req.message, profile, req.history)
+        result = fitness_ai(req.message, profile, req.history)
+        reply = result.get("message")
+        if req.user_id and reply:
+            try:
+                save_chat(req.user_id, req.message, reply)
+            except Exception as exc:
+                print("Cannot save chat:", exc)
+        return result
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
@@ -176,3 +188,13 @@ def remove_schedule_item(item_id: int):
     if not delete_schedule_item(item_id):
         raise HTTPException(status_code=404, detail="Không tìm thấy mục này.")
     return {"message": "Đã xóa mục."}
+
+@app.get("/api/history/{user_id}")
+def read_history(user_id: int):
+    return {"items": get_chats(user_id)}
+
+@app.delete("/api/history/{chat_id}")
+def remove_chat(chat_id: int):
+    if not delete_chat(chat_id):
+        raise HTTPException(status_code=404, detail="Cannot find this chat.")
+    return {"message": "Chat deleted."}
