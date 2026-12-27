@@ -60,7 +60,7 @@
         // Call the backend to get the chat history
         async function loadChatHistory() {
             try {
-                const res = await fetch("http://127.0.0.1:8000/api/rag");
+                const res = await fetch("http://127.0.0.1:8000/api/history");
                 chatList = await res.json();
                 renderChatHistory();
             } catch (err) {
@@ -72,7 +72,7 @@
         // function deleteChat call the backend
         async function deleteChat(id) {
             try {
-                await fetch(`http://127.0.0.1:8000/api/rag/${id}`, {
+                await fetch(`http://127.0.0.1:8000/api/history/${id}`, {
                     method: "DELETE"
                 });
                 // Delete the chat from the local list and re-render
