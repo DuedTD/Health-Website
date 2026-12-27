@@ -193,6 +193,30 @@ def remove_schedule_item(item_id: int):
         raise HTTPException(status_code=404, detail="Không tìm thấy mục này.")
     return {"message": "Đã xóa mục."}
 
+from datetime import datetime
+from typing import List, Optional
+from pydantic import BaseModel
+
+# Nơi lưu tạm lịch sử chat trong RAM (tắt server sẽ mất)
+chat_history_db: List[dict] = []
+
+class HistoryItem(BaseModel):
+    session_id: Optional[str] = "default"
+    role: str        # "user" hoặc "assistant"
+    content: str
+
+@app.post("/api/history")
+def save_chat_history(item: HistoryItem):
+    entry = {
+        "id": len(chat_history_db) + 1,
+        "session_id": item.session_id,
+        "role": item.role,
+        "content": item.content,
+        "timestamp": datetime.now().isoformat()
+    }
+    chat_history_db.append(entry)
+    return {"status": "ok", "data": entry}
+
 @app.get("/api/history/{user_id}")
 def read_history(user_id: int):
     return {"items": get_chats(user_id)}
