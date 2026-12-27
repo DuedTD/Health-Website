@@ -1,0 +1,221 @@
+.fv-container {
+    max-width: 1200px;
+    margin: 1.5em auto 3em auto;
+    padding: 0 2em;
+}
+
+.fv-header {
+    text-align: center;
+    margin-bottom: 1.5em;
+}
+
+.fv-header h1 {
+    font-family: monospace;
+    font-size: 3.2em;
+    letter-spacing: 0.06em;
+}
+
+.fv-header h1 span {
+    color: rgb(162, 255, 162);
+}
+
+.fv-header p {
+    margin-top: 0.4em;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05em;
+}
+
+.fv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.8em;
+    align-items: start;
+}
+
+.fv-card {
+    background: linear-gradient(to top, rgba(86, 179, 86, 0.58), rgba(15, 104, 15, 0.86));
+    border: solid 0.18em rgb(162, 255, 162);
+    border-radius: 1.5em;
+    padding: 1.5em;
+    box-shadow: 0 0 1em rgba(0, 0, 0, 0.35);
+}
+
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    border: 2px dashed rgba(184, 221, 143, 0.9);
+    border-radius: 1.1em;
+    background: rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    padding: 1em;
+    text-align: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    background: rgba(0, 0, 0, 0.36);
+    border-color: rgb(162, 255, 162);
+}
+
+.drop-icon {
+    font-size: 3em;
+    margin-bottom: 0.2em;
+}
+
+.drop-title {
+    font-size: 1.15em;
+    font-weight: bold;
+}
+
+.drop-sub {
+    margin-top: 0.3em;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.preview-img {
+    max-width: 100%;
+    max-height: 290px;
+    border-radius: 0.8em;
+    object-fit: contain;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.file-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75em;
+    padding: 0.45em 0.8em;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    font-size: 0.92em;
+}
+
+.clear-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    padding: 0.25em 0.9em;
+    font-size: 0.9em;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55em;
+    margin-top: 1em;
+}
+
+.chip {
+    background: rgba(11, 88, 11, 0.85);
+    border: 1px solid rgb(162, 255, 162);
+    border-radius: 999px;
+    padding: 0.42em 0.9em;
+    font-size: 0.88em;
+    transition: background 0.15s ease;
+}
+
+.chip:hover {
+    background: rgb(34, 139, 34);
+}
+
+.q-label {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 0.4em;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.q-input {
+    width: 100%;
+    border-radius: 0.9em;
+    border: 1px solid rgba(184, 221, 143, 0.65);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.75em 0.95em;
+    font-family: inherit;
+    font-size: 0.98em;
+    resize: vertical;
+    outline: none;
+}
+
+.q-input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.analyze-btn {
+    margin-top: 1em;
+    width: 100%;
+    padding: 0.85em 1.2em;
+    border: none;
+    border-radius: 999px;
+    background: rgb(162, 255, 162);
+    color: #0b2b0b;
+    font-size: 1.08em;
+    font-weight: bold;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.analyze-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 14px rgba(162, 255, 162, 0.65);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.fv-result-card {
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75em;
+    border-bottom: 1px solid rgba(184, 221, 143, 0.45);
+    margin-bottom: 1em;
+}
+
+.status-badge {
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(162, 255, 162, 0.6);
+    border-radius: 999px;
+    padding: 0.25em 0.85em;
+    font-size: 0.85em;
+}
+
+.result-body {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 1em;
+    padding: 1.15em;
+    line-height: 1.6;
+    font-size: 1.02em;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    max-height: 520px;
+}
+
+@media (max-width: 860px) {
+    .fv-grid {
+        grid-template-columns: 1fr;
+    }
+}

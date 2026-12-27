@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/foodvision.css">
+    <link rel="icon" href="images/icon.ico" type="image/x-icon">
+    <title>Food Vision</title>
+</head>
+<body>
+    <div class="nvgbar">
+        <img src="images/icon.png">
+        <a href="home.html">Home</a>
+        <a href="schedule.html">Weekly Schedule & Nutrition</a>
+        <a href="mcwkout.html">Main Chat & Workout</a>
+        <a href="chathist.html">Chat History</a>
+        <a class="active">Food Vision</a>
+        <a class="user" href="login.html">User</a>
+    </div>
+
+    <main class="container fv-container">
+        <div class="fv-header">
+            <h1><span>FOOD</span> VISION</h1>
+            <p>Tải ảnh bữa ăn hoặc dụng cụ tập luyện để Gemini AI nhận diện thành phần và giải thích dinh dưỡng.</p>
+        </div>
+
+        <div class="fv-grid">
+            <!-- Left: Upload & Question -->
+            <section class="fv-card fv-upload-card">
+                <label class="dropzone" id="dropzone" for="imageInput">
+                    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                    <div class="dropzone-placeholder" id="dropPlaceholder">
+                        <div class="drop-icon">📷</div>
+                        <p class="drop-title">Chọn ảnh hoặc kéo thả vào đây</p>
+                        <p class="drop-sub">Hỗ trợ JPG, PNG, WebP (tối đa 10 MB)</p>
+                    </div>
+                    <img id="previewImg" class="preview-img hidden" alt="Xem trước hình ảnh đã chọn">
+                </label>
+
+                <div class="file-meta hidden" id="fileMeta">
+                    <span id="fileName"></span>
+                    <button type="button" class="clear-btn" id="clearImgBtn">Đổi ảnh</button>
+                </div>
+
+                <div class="preset-row">
+                    <button type="button" class="chip" data-q="Hãy nhận diện các món ăn trong ảnh và giải thích vai trò dinh dưỡng của từng thành phần.">Phân tích dinh dưỡng</button>
+                    <button type="button" class="chip" data-q="Hãy nhận diện món ăn, ước lượng khẩu phần và mức calo/protein gần đúng (có nêu rõ độ không chắc chắn).">Ước lượng calo &amp; protein</button>
+                    <button type="button" class="chip" data-q="Hãy nhận diện bài tập hoặc dụng cụ tập luyện trong ảnh và giải thích nhóm cơ tác động.">Nhận diện bài tập</button>
+                </div>
+
+                <label class="q-label" for="questionInput">Câu hỏi của bạn (tùy chọn):</label>
+                <textarea id="questionInput" class="q-input" rows="3" placeholder="VD: Món này có đủ protein cho người đang tăng cơ không?"></textarea>
+
+                <button type="button" class="analyze-btn" id="analyzeBtn" disabled>Analyze Image with AI</button>
+            </section>
+
+            <!-- Right: AI Analysis Result -->
+            <section class="fv-card fv-result-card">
+                <div class="result-header">
+                    <h2>Kết quả phân tích AI</h2>
+                    <span class="status-badge" id="statusBadge">Chờ ảnh</span>
+                </div>
+                <div class="result-body" id="resultBody">
+                    Hãy chọn một bức ảnh món ăn (hoặc ảnh tập luyện) ở bên trái rồi nhấn <strong>Analyze Image with AI</strong> để xem Gemini phân tích chi tiết.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts/foodvision.js"></script>
+</body>
+</html>

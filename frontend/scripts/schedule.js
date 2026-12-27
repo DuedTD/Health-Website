@@ -1,4 +1,7 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE =
+    window.location.protocol === "file:" || window.location.port === "5500"
+        ? "http://127.0.0.1:8000"
+        : window.location.origin;
 const userId = localStorage.getItem("user_id");
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 let currentDayIndex = 0;
@@ -11,6 +14,7 @@ const workoutGroup = groups[0];
 const mealGroup = groups[1];
 const recoveryGroup = groups[2];
 const addNoteBtn = document.querySelector(".btn-light");
+const aiSuggestBtn = document.querySelector(".btn-accent");
 
 function getCurrentDay() {
     return DAYS[currentDayIndex];
@@ -133,6 +137,50 @@ arrowBtns[1].addEventListener("click", () => {
 // Nút "+ Add Note" bên phải sẽ thêm vào mục Recovery & Rest
 if (addNoteBtn) {
     addNoteBtn.addEventListener("click", () => promptAddItem("recovery"));
+}
+
+// Nút "AI Auto Suggest" gọi Gemini tạo lịch tập, bữa ăn và phục hồi cho ngày hiện tại
+async function handleAISuggest() {
+    if (!userId) {
+        alert("Bạn cần đăng nhập để dùng AI Auto Suggest!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const originalText = aiSuggestBtn.textContent;
+    aiSuggestBtn.disabled = true;
+    aiSuggestBtn.textContent = "Đang gợi ý bằng AI...";
+
+    try {
+        const res = await fetch(`${API_BASE}/api/schedule/ai-suggest`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id: parseInt(userId),
+                day: getCurrentDay()
+            })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.detail || "Không tạo được gợi ý từ AI!");
+            return;
+        }
+
+        await loadSchedule();
+        const sourceLabel = data.source === "gemini" ? "Gemini AI" : "gợi ý mặc định";
+        alert(`Đã thêm ${data.items.length} mục cho ngày ${getCurrentDay()} (nguồn: ${sourceLabel})!`);
+    } catch (err) {
+        alert("Không kết nối được tới Back-end! Kiểm tra lại server uvicorn nhé.");
+        console.error(err);
+    } finally {
+        aiSuggestBtn.disabled = false;
+        aiSuggestBtn.textContent = originalText;
+    }
+}
+
+if (aiSuggestBtn) {
+    aiSuggestBtn.addEventListener("click", handleAISuggest);
 }
 
 // Tải dữ liệu ngay khi mở trang

@@ -35,7 +35,10 @@ document.querySelectorAll(".toggle-pass").forEach((btn) => {
     });
 });
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE =
+    window.location.protocol === "file:" || window.location.port === "5500"
+        ? "http://127.0.0.1:8000"
+        : window.location.origin;
 
 // Xử lý nút SIGN UP
 document.getElementById("signup").addEventListener("click", async () => {
