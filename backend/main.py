@@ -16,6 +16,10 @@ from database import (
 from database import init_db, create_user, authenticate_user
 init_db()  # Tự động tạo file health.db ngay khi bật server
 
+#dotenv
+from dotenv import load_dotenv
+load_dotenv()
+
 # 1. Trỏ đường dẫn sang thư mục fitness-ai-prototype để import code AI
 ROOT_DIR = Path(__file__).resolve().parent.parent
 AI_DIR = ROOT_DIR / "fitness-ai-prototype"
