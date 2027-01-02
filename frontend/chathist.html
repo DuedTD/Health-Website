@@ -84,6 +84,33 @@
         }
 
         loadChatHistory();
+        // Chat his stay unchanged
+        const chatBox = document.getElementById("chhold");
+            const input = document.getElementById("user-input");
+
+            // 1. Khi mở web hoặc F5 -> tự động lấy lại lịch sử cũ
+            chatBox.innerHTML = localStorage.getItem("chathis") || "";
+
+            // 2. Hàm gửi tin nhắn
+            function guiTinNhan() {
+                const text = input.value.trim();
+                if (!text) return;
+
+                // Hiển thị tin nhắn lên giao diện
+                chatBox.innerHTML += `<p><b>Bạn:</b> ${text}</p>`;
+
+                // Lưu lại ngay vào trình duyệt để F5 không mất
+                localStorage.setItem("chathis", chatBox.innerHTML);
+
+                // Xóa ô nhập sau khi gửi
+                input.value = "";
+            }
+
+            // 3. Hàm xóa lịch sử (khi cần reset)
+            function xoaChat() {
+                chatBox.innerHTML = "";
+                localStorage.removeItem("chathis");
+            }
     </script>
 </body>
 </html>
