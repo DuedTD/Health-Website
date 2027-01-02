@@ -226,3 +226,7 @@ def remove_chat(chat_id: int):
     if not delete_chat(chat_id):
         raise HTTPException(status_code=404, detail="Cannot find this chat.")
     return {"message": "Chat deleted."}
+
+@app.get("/api/history")
+def get_all_chat_history():
+    return {"items": chat_history_db}
